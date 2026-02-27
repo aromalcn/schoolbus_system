@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>Driver Dashboard</h2>
+    <p>Mark student pickup and drop attendance</p>
+
+    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+        <tr>
+            <th>Student Name</th>
+            <th>Pickup</th>
+            <th>Drop</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student.name }}</td>
+
+            <td>
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="student_id" value="{{ student.id }}">
+                    <input type="hidden" name="action" value="pickup">
+                    <button type="submit">Mark Picked Up</button>
+                </form>
+            </td>
+
+            <td>
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="student_id" value="{{ student.id }}">
+                    <input type="hidden" name="action" value="drop">
+                    <button type="submit">Mark Dropped</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

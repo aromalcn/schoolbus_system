@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="admin-dashboard">
+
+    <h2 class="dashboard-title">Admin Dashboard</h2>
+    <p class="dashboard-subtitle">Manage school transportation system</p>
+
+    <div class="dashboard-grid">
+
+        <a href="{% url 'add_bus' %}" class="dashboard-card">
+            <h3>Buses</h3>
+            <p>Add, edit, or remove buses</p>
+        </a>
+
+        <a href="{% url 'add_route' %}" class="dashboard-card">
+            <h3>Routes</h3>
+            <p>Manage pickup & drop routes</p>
+        </a>
+
+        <a href="{% url 'add_driver' %}" class="dashboard-card">
+            <h3>Drivers</h3>
+            <p>Create & assign drivers</p>
+        </a>
+
+        <!-- TODO: Implement add_student view and URL -->
+        {% comment %}
+        <a href="{% url 'add_student' %}" class="dashboard-card">
+            <h3>Students</h3>
+            <p>Enroll & assign students</p>
+        </a>
+        {% endcomment %}
+
+        <!-- TODO: Implement add_parent view and URL -->
+        {% comment %}
+        <a href="{% url 'add_parent' %}" class="dashboard-card">
+            <h3>Parents</h3>
+            <p>Manage parent accounts</p>
+        </a>
+        {% endcomment %}
+
+    </div>
+</div>
+{% endblock %}
